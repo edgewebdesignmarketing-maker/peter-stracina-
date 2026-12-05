@@ -1,0 +1,294 @@
+/* =========================================================
+   Peter Stračina – demo landing
+   Re-skin: change the tokens in :root only.
+   ========================================================= */
+:root {
+  /* Colour – one neutral scale, black is the only "accent" */
+  --c-ink:    #141413;  /* near-black: H1, buttons, text */
+  --c-ink-2:  #4A4844;  /* secondary text (AA on paper: 8.6:1) */
+  --c-paper:  #F5F4F1;  /* off-white page */
+  --c-line:   #D8D5CF;  /* hairlines */
+  --c-on-ink: #F5F4F1;  /* text on black */
+
+  /* Type – same pairing as the Milan Hruz site */
+  --f-display: "Syne", system-ui, sans-serif;
+  --f-text:    "Inter", system-ui, sans-serif;
+  --t-xs: .875rem;   /* 14 */
+  --t-sm: 1rem;      /* 16 */
+  --t-md: 1.125rem;  /* 18 body */
+  --t-lg: 1.25rem;   /* 20 */
+  --h1-k: 9.6;       /* width of "REKONŠTRUKCIE" in em → H1 fills its column */
+
+  /* Space – 8pt */
+  --s-1: 4px; --s-2: 8px; --s-3: 16px; --s-4: 24px; --s-5: 32px;
+  --s-6: 48px; --s-7: 64px; --s-8: 96px; --s-9: 128px;
+
+  /* Layout */
+  --max: 1232px;
+  --gutter: 24px;
+  --margin: 20px;
+  --edge: var(--margin);   /* distance of content from the viewport edge */
+  --mw: 100vw;             /* width of the photo composition */
+  --radius: 0;             /* sharp everywhere */
+  --ring: 8px;             /* paper ring that "cuts" overlapping photos */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+@media (min-width: 768px)  { :root { --margin: 32px; } }
+@media (min-width: 1024px) { :root { --mw: 42vw; --edge: max(var(--margin), (100vw - var(--max)) / 2); } }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-family: var(--f-text);
+  font-size: var(--t-md);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+figure { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--c-ink); outline-offset: 4px; box-shadow: 0 0 0 4px var(--c-paper); }
+
+/* ---------- Buttons: 1 style (black, square) + text link ---------- */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: var(--s-2) var(--s-5);
+  border: 2px solid var(--c-ink);
+  border-radius: var(--radius);
+  background: var(--c-ink);
+  color: var(--c-on-ink);
+  font-family: var(--f-text);
+  font-weight: 600;
+  font-size: var(--t-md);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .35s var(--ease);
+}
+/* hover: paper wipes in from the left, text flips to black */
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-paper);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .45s var(--ease);
+}
+.btn:hover { color: var(--c-ink); }
+.btn:hover::before { transform: scaleX(1); transform-origin: left; }
+.btn:active { transform: translateY(1px); }
+.btn--sm { min-height: 44px; padding-inline: var(--s-3); font-size: var(--t-sm); }
+.btn--block { display: flex; width: 100%; }
+
+/* secondary action: plain underlined text, underline re-draws on hover */
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: var(--t-md);
+  color: var(--c-ink);
+  text-decoration: none;
+}
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 8px;
+  height: 2px;
+  background: currentColor;
+}
+.link:hover::after { animation: redraw .6s var(--ease); }
+@keyframes redraw {
+  0%   { transform: scaleX(1); transform-origin: right; }
+  50%  { transform: scaleX(0); transform-origin: right; }
+  51%  { transform: scaleX(0); transform-origin: left; }
+  100% { transform: scaleX(1); transform-origin: left; }
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  padding-inline: var(--edge);
+}
+.header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: 80px;
+}
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: var(--t-md);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.header .btn--sm { display: none; }
+
+/* ---------- Hero (mobile first) ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: 80px; /* header */
+}
+.hero__content {
+  padding: var(--s-4) var(--edge) var(--s-5);
+  animation: rise .7s var(--ease) both;
+}
+.location {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin: 0 0 var(--s-3);
+  font-weight: 500;
+  font-size: var(--t-sm);
+  letter-spacing: .02em;
+}
+.location::before { content: ""; width: 32px; height: 2px; background: var(--c-ink); }
+
+h1 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: calc((100vw - 2 * var(--edge)) / var(--h1-k));
+  line-height: .95;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  color: var(--c-ink);
+}
+h1 span { display: block; }
+
+.lead {
+  max-width: 34em;
+  margin: var(--s-4) 0 0;
+  color: var(--c-ink-2);
+  font-size: var(--t-sm);
+}
+.lead strong { color: var(--c-ink); font-weight: 600; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+  margin-top: var(--s-4);
+}
+
+/* ---------- Photo composition (#6) ---------- */
+/* sizes are fractions of the composition width (--mw) so it scales as one drawing */
+.media {
+  --d-lg: calc(var(--mw) * .8);   /* shower circle */
+  --d-sm: calc(var(--mw) * .42);  /* toilet circle */
+  position: relative;
+  height: calc(var(--mw) * 1.2);
+}
+.ph { position: absolute; overflow: hidden; background: var(--c-line); }
+.ph img { width: 100%; height: 100%; object-fit: cover; }
+
+/* image 1 – sink + round mirror: tall panel, its left edge is the vertical line */
+.ph--panel {
+  left: calc(var(--mw) * .22);
+  right: 0;
+  top: calc(var(--d-lg) * .55);
+  bottom: 0;
+}
+.ph--panel img { object-position: 50% 30%; }
+
+/* image 2 – shower: big circle */
+.ph--circle-lg {
+  left: var(--edge);
+  top: 0;
+  width: var(--d-lg);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: var(--ring) solid var(--c-paper);
+}
+.ph--circle-lg img { object-position: 50% 45%; }
+
+/* image 3 – toilet: small circle, cut off by the right edge */
+.ph--circle-sm {
+  right: calc(var(--d-sm) * -.28);
+  top: calc(var(--d-lg) * .68);
+  width: var(--d-sm);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: var(--ring) solid var(--c-paper);
+}
+.ph--circle-sm img { object-position: 45% 72%; }
+
+/* ---------- Mobile call bar ---------- */
+.callbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  padding: var(--s-2) var(--margin) calc(var(--s-2) + env(safe-area-inset-bottom));
+  background: var(--c-paper);
+  border-top: 1px solid var(--c-line);
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 768px) {
+  .header .btn--sm { display: inline-flex; }
+  .lead { font-size: var(--t-md); }
+  .media { --mw: 100vw; height: calc(var(--mw) * 1.05); }
+  .media { --d-lg: calc(var(--mw) * .62); --d-sm: calc(var(--mw) * .3); }
+  .ph--panel { left: calc(var(--mw) * .34); top: calc(var(--d-lg) * .5); }
+}
+
+/* ---------- Desktop: text left, drawing bleeds off the right/top edges ---------- */
+@media (min-width: 1024px) {
+  .callbar { display: none; }
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    padding-top: 80px;
+  }
+  .hero__content {
+    width: calc(100vw - var(--mw) - var(--edge) - var(--s-6));
+    margin-left: var(--edge);
+    padding: var(--s-6) 0 var(--s-7);
+  }
+  h1 { font-size: calc((100vw - var(--mw) - var(--edge) - var(--s-6)) / var(--h1-k)); }
+  .lead { margin-top: var(--s-5); }
+  .actions { margin-top: var(--s-5); }
+
+  .media {
+    --mw: 42vw;
+    --d-lg: calc(var(--mw) * .8);
+    --d-sm: calc(var(--mw) * .4);
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: var(--mw);
+    height: auto;
+  }
+  /* shower circle is cut by the top edge */
+  .ph--circle-lg { left: 0; top: calc(var(--d-lg) * -.24); }
+  .ph--panel { left: calc(var(--mw) * .24); top: calc(var(--d-lg) * .6); }
+  .ph--circle-sm { top: calc(var(--d-lg) * .5); right: calc(var(--d-sm) * -.3); }
+}
+
+/* ---------- Motion ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
