@@ -184,6 +184,7 @@ h1 span { display: block; }
   font-size: var(--t-sm);
 }
 .lead strong { color: var(--c-ink); font-weight: 600; }
+.lead__more { display: none; } /* mobile: short version, ~3 lines */
 
 .actions {
   display: flex;
@@ -235,20 +236,11 @@ h1 span { display: block; }
 }
 .ph--circle-sm img { object-position: 45% 72%; }
 
-/* ---------- Mobile call bar ---------- */
-.callbar {
-  position: sticky;
-  bottom: 0;
-  z-index: 20;
-  padding: var(--s-2) var(--margin) calc(var(--s-2) + env(safe-area-inset-bottom));
-  background: var(--c-paper);
-  border-top: 1px solid var(--c-line);
-}
-
 /* ---------- Tablet ---------- */
 @media (min-width: 768px) {
   .header .btn--sm { display: inline-flex; }
   .lead { font-size: var(--t-md); }
+  .lead__more { display: inline; }
   .media { --mw: 100vw; height: calc(var(--mw) * 1.05); }
   .media { --d-lg: calc(var(--mw) * .62); --d-sm: calc(var(--mw) * .3); }
   .ph--panel { left: calc(var(--mw) * .34); top: calc(var(--d-lg) * .5); }
@@ -256,7 +248,6 @@ h1 span { display: block; }
 
 /* ---------- Desktop: text left, drawing bleeds off the right/top edges ---------- */
 @media (min-width: 1024px) {
-  .callbar { display: none; }
   .hero {
     display: flex;
     align-items: center;
